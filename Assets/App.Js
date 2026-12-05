@@ -1,0 +1,8 @@
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      link.style.opacity = ".75";
+    });
+  });
+});

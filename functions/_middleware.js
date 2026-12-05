@@ -1,14 +1,14 @@
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  const cookie = context.request.headers.get("Cookie") || "";
   const expected = context.env.ACCESS_KEY;
 
-  const authorized = cookie
+  const cookies = context.request.headers.get("Cookie") || "";
+  const authorized = cookies
     .split(";")
-    .some(item => item.trim() === "site_access=" + expected);
+    .some(cookie => cookie.trim() === `site_access=${expected}`);
 
-  if (authorized) {
+  if (expected && authorized) {
     return context.next();
   }
 
@@ -25,7 +25,6 @@ export async function onRequest(context) {
 
     return new Response(response.body, {
       status: response.status,
-      statusText: response.statusText,
       headers
     });
   }
@@ -37,3 +36,4 @@ export async function onRequest(context) {
     }
   });
 }
+ 

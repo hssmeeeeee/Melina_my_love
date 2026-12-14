@@ -69,3 +69,17 @@ h1{font-size:clamp(32px,7vw,58px);margin:18px 0;color:#fff;text-shadow:0 0 28px 
     #a34c88
   );
 }
+.links .moments-button {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 53px;
+  flex: 1 1 100%;
+  text-align: center;
+  font-family: inherit;
+}
+
+.links .moments-button:hover {
+  color: white !important;
+  text-decoration: none !important;
+}

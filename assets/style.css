@@ -28,3 +28,44 @@ h1{font-size:clamp(32px,7vw,58px);margin:18px 0;color:#fff;text-shadow:0 0 28px 
 .gallery img:hover {
   transform: scale(1.03);
 }
+.moments-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 18px 22px;
+
+  text-decoration: none !important;
+  color: #ffe4f6 !important;
+  font-size: 19px;
+  font-weight: bold;
+
+  background: linear-gradient(
+    120deg,
+    #30223d,
+    #69365f,
+    #30223d
+  );
+
+  border: 1px solid #ff9cdb;
+  border-radius: 35px;
+
+  box-shadow:
+    0 0 12px #ff8bd966,
+    inset 0 0 15px #ffb8e922;
+
+  transition: all .3s ease;
+}
+
+.moments-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #ff8bd9aa;
+  background: linear-gradient(
+    120deg,
+    #59345d,
+    #a34c88
+  );
+}

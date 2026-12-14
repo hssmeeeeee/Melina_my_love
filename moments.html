@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Moments 🌙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Vazirmatn', sans-serif;
+  color: #fff0fa;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #773c75 0%, transparent 48%),
+    linear-gradient(145deg, #180e29, #411b45, #180e2d);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#ffc8ec 1px, transparent 1px);
+  background-size: 55px 55px, 85px 85px;
+  background-position: 0 0, 25px 35px;
+}
+
+header {
+  text-align: center;
+  padding: 45px 15px 10px;
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-size: clamp(27px, 6vw, 42px);
+  color: #ffc4ed;
+  text-shadow: 0 0 20px #ff8ad9;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #f5c9e8;
+  font-size: 14px;
+}
+
+.scene {
+  width: min(950px, 100%);
+  height: 680px;
+  margin: 10px auto 0;
+  position: relative;
+}
+
+.moon {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #fff4fc, #ffc8eb 48%, #e994d4);
+  box-shadow:
+    0 0 25px #ffb8e9,
+    0 0 75px #ff80d5,
+    0 0 130px #d65bbd;
+  animation: heartbeat 2.4s infinite ease-in-out;
+  z-index: 3;
+}
+
+.moon span {
+  font-size: 92px;
+  filter: drop-shadow(0 0 12px white);
+}
+
+@keyframes heartbeat {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.09; }
+}
+
+.chain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.chain path {
+  fill: none;
+  stroke: #f8b8e7;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 5;
+  filter: drop-shadow(0 0 5px #ff8cda);
+}
+
+.photo {
+  position: absolute;
+  width: 190px;
+  height: 235px;
+  padding: 9px;
+  background: linear-gradient(135deg, #fff0fa, #d77cb9, #fff0fa);
+  box-shadow: 0 0 24px #ff9add77;
+  z-index: 2;
+  transition: .4s;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid #fff0fa;
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.07) !important;
+  z-index: 5;
+}
+
+.p1 {
+  top: 30px;
+  right: 7%;
+  transform: rotate(8deg);
+  clip-path: polygon(4% 0, 100% 5%, 95% 100%, 0 94%);
+}
+
+.p2 {
+  top: 30px;
+  left: 7%;
+  transform: rotate(-8deg);
+  clip-path: polygon(0 5%, 94% 0, 100% 95%, 5% 100%);
+}
+
+.p3 {
+  bottom: 25px;
+  right: 7%;
+  transform: rotate(-7deg);
+  clip-path: polygon(0 0, 100% 5%, 96% 100%, 4% 95%);
+}
+
+.p4 {
+  bottom: 25px;
+  left: 7%;
+  transform: rotate(7deg);
+  clip-path: polygon(5% 0, 100% 5%, 95% 100%, 0 94%);
+}
+
+.teddy {
+  position: absolute;
+  z-index: 4;
+  font-size: 37px;
+  filter: drop-shadow(0 0 8px #ffb5e7);
+  animation: float 3s ease-in-out infinite;
+}
+
+.t1 { top: 20%; left: 43%; }
+.t2 { top: 25%; right: 42%; animation-delay: .5s; }
+.t3 { bottom: 17%; left: 44%; animation-delay: 1s; }
+.t4 { bottom: 23%; right: 42%; animation-delay: 1.5s; }
+.t5 { top: 47%; left: 2%; }
+.t6 { top: 48%; right: 2%; animation-delay: .8s; }
+.t7 { top: 5%; left: 47%; animation-delay: 1.2s; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+.hearts {
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 12px;
+  color: #ffb6e5;
+  margin: 15px;
+  animation: float 3s infinite;
+}
+
+.message {
+  text-align: center;
+  margin: 20px auto 40px;
+  padding: 20px;
+  max-width: 600px;
+  color: #ffe3f5;
+  font-size: 16px;
+  line-height: 2.2;
+}
+
+.back {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 45px;
+  padding: 11px 27px;
+  color: white;
+  text-decoration: none;
+  border: 1px solid #ffb9e8;
+  border-radius: 30px;
+  background: #8c427b66;
+  box-shadow: 0 0 15px #ff8edb66;
+}
+
+@media(max-width: 600px) {
+  .scene {
+    height: auto;
+    min-height: 850px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 10px;
+  }
+
+  .moon {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 145px;
+    height: 145px;
+    margin: 5px auto 20px;
+  }
+
+  .moon span {
+    font-size: 75px;
+  }
+
+  .photo {
+    position: relative;
+    inset: auto;
+    width: min(70%, 230px);
+    height: 260px;
+    transform: rotate(-3deg);
+  }
+
+  .p2, .p4 {
+    transform: rotate(3deg);
+  }
+
+  .chain {
+    display: none;
+  }
+
+  .t1 { top: 3%; left: 12%; }
+  .t2 { top: 5%; right: 12%; }
+  .t3 { top: 33%; left: 5%; }
+  .t4 { top: 55%; right: 5%; }
+  .t5 { top: 75%; left: 5%; }
+  .t6 { top: 85%; right: 5%; }
+  .t7 { top: 2%; left: 47%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Our Little Moments 🌙</h1>
+  <p>Some memories shine forever in the sky...</p>
+</header>
+
+<div class="scene">
+
+  <!-- زنجیرهای متصل به ماه -->
+  <svg class="chain" viewBox="0 0 950 680"
+       preserveAspectRatio="none">
+    <path d="M170 145 Q350 180 475 340"/>
+    <path d="M780 145 Q600 180 475 340"/>
+    <path d="M170 550 Q330 480 475 340"/>
+    <path d="M780 550 Q620 480 475 340"/>
+  </svg>
+
+  <!-- ماه مرکزی -->
+  <div class="moon">
+    <span>🌙</span>
+  </div>
+
+  <!-- چهار عکس -->
+  <div class="photo p1">
+    <img src="assets/IMG_20261208_021754_673.jpg" alt="Memory 1">
+  </div>
+
+  <div class="photo p2">
+    <img src="assets/IMG_20261127_011008_239.jpg" alt="Memory 2">
+  </div>
+
+  <div class="photo p3">
+    <img src="assets/IMG_20261028_004742_884.jpg" alt="Memory 3">
+  </div>
+
+  <div class="photo p4">
+    <img src="assets/IMG_20260922_164918_441.jpg" alt="Memory 4">
+  </div>
+
+  <!-- تدی‌های کوچولو -->
+  <div class="teddy t1">🧸</div>
+  <div class="teddy t2">🧸</div>
+  <div class="teddy t3">🧸</div>
+  <div class="teddy t4">🧸</div>
+  <div class="teddy t5">🧸</div>
+  <div class="teddy t6">🧸</div>
+  <div class="teddy t7">💗</div>
+
+</div>
+
+<div class="hearts">♡ ✧ ♡ ✧ ♡</div>
+
+<div class="message">
+  Even the stars look a little brighter tonight... 🌸
+  <br>
+  Some moments deserve their own little universe.
+  <br>
+  🌙💗
+</div>
+
+<a class="back" href="index.html">Back to Home ♡</a>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
